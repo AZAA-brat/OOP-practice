@@ -6,7 +6,7 @@ class Product:
         self.stock = stock
 
     def __str__(self):
-        return self.name
+        return f"{self.name} ({self.size} - {self.price}$, stock: {self.stock})"
 
     @property
     def price(self):
@@ -39,3 +39,5 @@ class Product:
         elif value <= 0:
             raise ValueError("Stock has to be not negative nor 0")
         self.stock -= value
+
+p = Product("Thobe", "M", 10, 5)
