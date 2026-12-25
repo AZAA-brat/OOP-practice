@@ -21,3 +21,5 @@ class Inventory:
     def __iter__(self):
         return iter(self._products.values())
 
+    def __getitem__(self, product):
+        return self._products[product]
