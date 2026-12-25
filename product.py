@@ -11,6 +11,10 @@ class Product:
     def __repr__(self):
         return f"Product({self.name!r}, {self.size!r}, {self.price!r}, {self.stock!r}"
 
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+        return self.name == other.name and self.size == other.size
 
     @property
     def price(self):
