@@ -13,7 +13,7 @@ class Inventory:
         self._products[key] = product
 
     def __len__(self):
-        return f"{len(self._products)}"
+        return len(self._products)
 
     def __contains__(self, product):
         return (product.name, product.size) in self._products
@@ -21,5 +21,5 @@ class Inventory:
     def __iter__(self):
         return iter(self._products.values())
 
-    def __getitem__(self, product):
-        return self._products[product]
+    def __getitem__(self, key):
+        return self._products[key]
