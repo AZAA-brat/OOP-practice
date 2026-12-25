@@ -11,3 +11,6 @@ class Inventory:
         if key in self._products:
             raise ValueError("product exists")
         self._products[key] = product
+
+    def __len__(self):
+        return f"{len(self._products)}"
