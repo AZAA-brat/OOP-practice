@@ -14,3 +14,7 @@ class Inventory:
 
     def __len__(self):
         return f"{len(self._products)}"
+
+    def __contains__(self, product):
+        return (product.name, product.size) in self._products
+
