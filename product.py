@@ -8,6 +8,10 @@ class Product:
     def __str__(self):
         return f"{self.name} ({self.size} - {self.price}$, stock: {self.stock})"
 
+    def __repr__(self):
+        return f"Product({self.name!r}, {self.size!r}, {self.price!r}, {self.stock!r}"
+
+
     @property
     def price(self):
         return self._price
@@ -39,5 +43,3 @@ class Product:
         elif value <= 0:
             raise ValueError("Stock has to be not negative nor 0")
         self.stock -= value
-
-p = Product("Thobe", "M", 10, 5)
