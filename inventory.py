@@ -1,0 +1,13 @@
+from product import Product
+
+class Inventory:
+    def __init__(self):
+        self._products = {}
+
+    def add(self, product):
+        if not isinstance(product, Product):
+            raise TypeError("not a product")
+        key = (product.name, product.size)
+        if key in self._products:
+            raise ValueError("product exists")
+        self._products[key] = product
