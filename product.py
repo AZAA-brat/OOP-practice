@@ -16,6 +16,11 @@ class Product:
             return NotImplemented
         return self.name == other.name and self.size == other.size
 
+    def __lt__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+        return self.price < other.price
+
     @property
     def price(self):
         return self._price
