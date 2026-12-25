@@ -2,5 +2,18 @@ from product import Product
 
 class Cart:
     def __init__(self):
-        self._cart = {}
+        self._products = {}
 
+    def add(self, product, quantity):
+        if not isinstance(product, Product):
+            raise TypeError("not a product")
+        if not isinstance(quantity, int):
+            raise TypeError("quantity has to be int")
+        if quantity <= 0:
+            raise ValueError("quantity dont have to be negative nor 0")
+        key = (product.name, product.size)
+        _, count = self._products.get(key, (None, 0))
+        total = count + quantity
+        if total > product.stock:
+            raise ValueError("total exceeds stock")
+        self._products[key] = (product, total)
