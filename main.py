@@ -1,3 +1,4 @@
+import product
 from product import Product
 from inventory import Inventory
 from order import Order
@@ -33,6 +34,18 @@ while True:
         except KeyError:
             print("No such product")
         except (ValueError, TypeError) as e:
+            print(e)
+    elif choice == "4":
+        try:
+            order = Order(cart)
+            for product, quantity in cart:
+                if quantity > product.stock:
+                    raise ValueError("exceeding stock")
+            for product, quantity in cart:
+                product.sell(quantity)
+            print(order)
+            cart = Cart()
+        except ValueError as e:
             print(e)
 
 
