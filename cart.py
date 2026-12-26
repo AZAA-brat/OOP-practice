@@ -33,3 +33,6 @@ class Cart:
             for product, quantity in s._products.values():
                 result.add(product, quantity)
         return result
+
+    def __iter__(self):
+        return iter(self._products.values())

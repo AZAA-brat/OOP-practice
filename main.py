@@ -1,4 +1,3 @@
-import product
 from product import Product
 from inventory import Inventory
 from order import Order
@@ -7,7 +6,7 @@ inventory = Inventory()
 cart = Cart()
 
 while True:
-    choice = input("1) Add product\n  2) Show stock\n 3) Add to cart\n 4)Checkout\n 0) Exit: ")
+    choice = input(" 1) Add product\n 2) Show stock\n 3) Add to cart\n 4)Checkout\n 0) Exit: ")
     if choice == "0":
         break
     elif choice == "1":
