@@ -8,3 +8,7 @@ class Order:
             raise ValueError("cart is empty")
         self._order = tuple(
             (product.name, product.size, product.price, quantity) for product, quantity in cart)
+        
+    @property
+    def total(self):
+        return sum(price * quantity for _, _, price, quantity in self._order)
