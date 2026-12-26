@@ -12,3 +12,10 @@ class Order:
     @property
     def total(self):
         return sum(price * quantity for _, _, price, quantity in self._order)
+
+    def __str__(self):
+        receipt = []
+        for name, size, price, quantity in self._order:
+            receipt.append(f"Item {name}: {size} size - {price}$ x {quantity}")
+        receipt.append(f"Total: {self.total}$")
+        return "\n".join(receipt)
