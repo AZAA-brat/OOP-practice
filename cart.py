@@ -17,3 +17,10 @@ class Cart:
         if total > product.stock:
             raise ValueError("total exceeds stock")
         self._products[key] = (product, total)
+
+    def __len__(self):
+        return len(self._products)
+
+    @property
+    def total_items(self):
+        return sum(quantity for _, quantity in self._products.values())
