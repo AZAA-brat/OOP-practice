@@ -19,3 +19,6 @@ class Order:
             receipt.append(f"Item {name}: {size} size - {price}$ x {quantity}")
         receipt.append(f"Total: {self.total}$")
         return "\n".join(receipt)
+
+    def __repr__(self):
+        return f"Order(items={len(self._order)}, total={self.total})"
