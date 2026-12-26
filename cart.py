@@ -24,3 +24,12 @@ class Cart:
     @property
     def total_items(self):
         return sum(quantity for _, quantity in self._products.values())
+
+    def __add__(self, other):
+        if not isinstance(other, Cart):
+            return NotImplemented
+        result = Cart()
+        for s in (self, other):
+            for product, quantity in s._products.values():
+                result.add(product, quantity)
+        return result
