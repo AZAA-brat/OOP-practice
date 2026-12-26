@@ -23,3 +23,17 @@ while True:
             print(product)
         if not inventory:
             print("no products yet")
+    elif choice == "3":
+        try:
+            name = input("Product:").strip()
+            size = input("Size:").strip()
+            quantity = int(input("Quantity:"))
+            product = inventory[(name, size)]
+            cart.add(product, quantity)
+        except KeyError:
+            print("No such product")
+        except (ValueError, TypeError) as e:
+            print(e)
+
+
+
